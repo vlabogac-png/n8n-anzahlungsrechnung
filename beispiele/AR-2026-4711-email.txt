@@ -1,0 +1,13 @@
+An: lena.becker@example.com
+Betreff: Ihre Anzahlungsrechnung AR-2026-4711 – PV-Anlage mit Speicher, Familie Becker
+Anhang: AR-2026-4711.pdf
+
+Guten Tag Lena Becker,
+
+vielen Dank für Ihr Vertrauen! Im Anhang finden Sie die Anzahlungsrechnung AR-2026-4711 über 7.000,53 €.
+Bitte überweisen Sie den Betrag bis zum 17.12.2026. Sobald die Anzahlung eingegangen ist, melden wir uns mit dem Montagetermin.
+
+Bei Fragen erreichen Sie uns unter buchhaltung@example.com.
+
+Viele Grüße
+Ihr Team von Muster Solar GmbH (Beispiel)

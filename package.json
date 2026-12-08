@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Lokale n8n-Installation für den Workflow",
+  "dependencies": {
+    "n8n": "2.50.8"
+  }
+}
