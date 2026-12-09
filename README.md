@@ -4,6 +4,20 @@ Eine Arbeitsprobe für einen n8n-Workflow. Sobald in Pipedrive ein Auftrag auf �
 
 <img src="bilder/rechnung.png" width="480" alt="Erzeugte Anzahlungsrechnung">
 
+## Live ausprobieren
+
+**[Formular öffnen](https://vladb.app.n8n.cloud/form/angebot-annehmen)**
+
+Das Formular läuft mit dem Workflow in n8n Cloud. Sie nehmen dort als Kunde ein Angebot für eine PV-Anlage an. Der Workflow rechnet die Anzahlung aus, Claude liest die Absprache mit dem Vertrieb, und die Anzahlungsrechnung kommt als PDF an die angegebene E-Mail-Adresse. Name und Adresse dürfen ausgedacht sein. Jede Mail ist als Demo gekennzeichnet, und pro Tag erstellt die Demo höchstens 30 Rechnungen.
+
+Drei Fälle zum Ausprobieren:
+
+- Wohnhaus mit Speicher und Wallbox, ohne Absprache. Die Rechnung geht automatisch raus. PV-Anlage und Speicher haben 0 % Umsatzsteuer, die Wallbox 19 %.
+- Derselbe Auftrag mit der Absprache „Anzahlung nur 20 %, Rest nach Netzanschluss“. Es geht keine Rechnung raus, und die Seite zeigt, was aufgefallen ist.
+- Die Absprache „Montage bitte erst ab März“. Claude erkennt, dass das die Rechnung nicht ändert, und sie geht raus.
+
+<img src="bilder/formular.png" width="260" alt="Das Formular"> <img src="bilder/seite-verschickt.png" width="360" alt="Seite nach dem Versand"> <img src="bilder/seite-pruefung.png" width="360" alt="Seite, wenn keine Rechnung rausgeht">
+
 ## Ablauf
 
 <img src="bilder/ablauf-gesamt.png" alt="Der ganze Workflow in n8n">
@@ -42,6 +56,8 @@ python3 build_workflow.py    # baut workflow.json mit dem Pfad zu deinem ausgang
 ```
 
 Dann `workflow.json` in n8n importieren und „Test starten“ ausführen. Im Knoten „Beispiel-Webhook (Test)“ wählt `TESTFALL` zwischen den Aufträgen A, B und C. Die Einstellungen (Anzahlung, Zahlungsziel, Firmendaten, welche Systeme verbunden sind) stehen in `code/einstellungen.js`. Der Code der einzelnen Knoten liegt in `code/`, damit er sich normal bearbeiten und versionieren lässt.
+
+Die Fassung hinter dem Live-Formular liegt in `workflow-cloud.json`. Der Ablauf ist derselbe. Dazu kommen das Formular als zweiter Auslöser, Gmail für den Versand und PDF.co für das PDF. Zugangsdaten stehen nicht in der Datei, nach dem Import trägt man eigene ein.
 
 Den pds-Weg mit der Attrappe testen:
 
