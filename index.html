@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anzahlungsrechnung mit n8n · Workflow ansehen</title>
+<script src="https://cdn.jsdelivr.net/npm/@webcomponents/webcomponentsjs@2.0.0/webcomponents-loader.js"></script>
+<script src="https://www.unpkg.com/lit@2.0.0-rc.2/polyfill-support.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@n8n_io/n8n-demo-component/n8n-demo.bundled.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #f5f5f4; color: #191919;
+         font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  header { padding: 18px 28px 14px; background: #fff; border-bottom: 1px solid #e4e4e2; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  p { margin: 0; color: #4a4945; max-width: 900px; }
+  nav { margin-top: 10px; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: #191919; font-weight: 600; }
+  main { flex: 1; min-height: 520px; }
+  n8n-demo { display: block; width: 100%; height: 100%; }
+  .laden { padding: 40px 28px; color: #6f6e69; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Anzahlungsrechnung nach gewonnenem Auftrag</h1>
+  <p>Der n8n-Workflow aus meiner Arbeitsprobe, so wie er in n8n Cloud läuft. Man kann zoomen, verschieben und jeden Knoten öffnen. Die farbigen Notizen auf der Fläche erklären die sechs Teile.</p>
+  <nav>
+    <a href="https://vladb.app.n8n.cloud/form/angebot-annehmen">Live ausprobieren</a>
+    <a href="https://github.com/vlabogac-png/n8n-anzahlungsrechnung">Code und Erklärung auf GitHub</a>
+  </nav>
+</header>
+<main id="flaeche"><div class="laden">Workflow wird geladen …</div></main>
+<script>
+  fetch('workflow-cloud.json')
+    .then(r => r.json())
+    .then(w => {
+      const el = document.createElement('n8n-demo');
+      el.setAttribute('workflow', JSON.stringify({ nodes: w.nodes, connections: w.connections }));
+      el.setAttribute('frame', 'false');
+      el.setAttribute('clicktointeract', 'false');
+      el.setAttribute('hidecanvaserrors', 'true');
+      el.setAttribute('collapseformobile', 'false');
+      el.setAttribute('theme', 'light');
+      const flaeche = document.getElementById('flaeche');
+      flaeche.replaceChildren(el);
+      // Der Viewer ist von Haus aus nur 300 px hoch. Hier füllt er die ganze Fläche.
+      const hoehe = () => {
+        const f = el.shadowRoot && el.shadowRoot.querySelector('iframe');
+        if (!f) return setTimeout(hoehe, 100);
+        f.style.height = flaeche.clientHeight + 'px';
+      };
+      hoehe();
+      addEventListener('resize', hoehe);
+    })
+    .catch(() => {
+      document.querySelector('.laden').textContent = 'Der Workflow konnte nicht geladen werden. Die Datei workflow-cloud.json liegt auf GitHub.';
+    });
+</script>
+</body>
+</html>

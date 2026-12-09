@@ -6,7 +6,7 @@ Eine Arbeitsprobe für einen n8n-Workflow. Sobald in Pipedrive ein Auftrag auf �
 
 ## Live ausprobieren
 
-**[Formular öffnen](https://vladb.app.n8n.cloud/form/angebot-annehmen)**
+**[Formular öffnen](https://vladb.app.n8n.cloud/form/angebot-annehmen)** · **[Workflow in n8n ansehen](https://vlabogac-png.github.io/n8n-anzahlungsrechnung/)**
 
 Das Formular läuft mit dem Workflow in n8n Cloud. Sie nehmen dort als Kunde ein Angebot für eine PV-Anlage an. Der Workflow rechnet die Anzahlung aus, Claude liest die Absprache mit dem Vertrieb, und die Anzahlungsrechnung kommt als PDF an die angegebene E-Mail-Adresse. Name und Adresse dürfen ausgedacht sein. Jede Mail ist als Demo gekennzeichnet, und pro Tag erstellt die Demo höchstens 30 Rechnungen.
 
