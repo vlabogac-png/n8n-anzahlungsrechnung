@@ -45,6 +45,7 @@ const auftrag = {
   })),
   notizen,
   verkaeufer: deal.owner_name || '',
+  anzahlungsrechnungNr: cf[basis.einstellungen.pipedriveFeldRechnungNr] || null,
 };
 
 return [{ json: { dealId: basis.dealId, einstellungen: basis.einstellungen, auftrag } }];

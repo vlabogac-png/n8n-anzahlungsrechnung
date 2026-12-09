@@ -14,6 +14,7 @@ const testauftraege = {
     ],
     notizen: ['Kundin möchte per E-Mail kontaktiert werden. Montage frühestens ab Februar.'],
     verkaeufer: 'Thomas Weber',
+    anzahlungsrechnungNr: null,
   },
   4712: {
     titel: 'PV-Anlage Hallendach, Schreinerei Müller',
@@ -25,6 +26,19 @@ const testauftraege = {
     ],
     notizen: ['Mit Herrn Müller beim Termin vereinbart: Anzahlung nur 20 %, Rest nach Netzanschluss.'],
     verkaeufer: 'Sandra Klein',
+    anzahlungsrechnungNr: null,
+  },
+  4713: {
+    titel: 'PV-Anlage, Familie Schneider',
+    kunde: { name: 'Jonas Schneider', firma: null, strasse: 'Lindenweg 3', plz: '35260', ort: 'Stadtallendorf', email: 'j.schneider@example.com' },
+    objekt: { art: 'Wohngebäude', kwp: 8.3 },
+    positionen: [
+      { bezeichnung: 'PV-Anlage 8,3 kWp (20 Module à 415 Wp, Wechselrichter) inkl. Montage', menge: 1, einzelpreisNetto: 12900, kategorie: 'pv' },
+    ],
+    notizen: [],
+    verkaeufer: 'Thomas Weber',
+    // Auftrag wurde wieder geöffnet und erneut auf gewonnen gesetzt. Die Rechnung gibt es schon.
+    anzahlungsrechnungNr: 'AR-2026-00031',
   },
 };
 

@@ -8,7 +8,7 @@ const text = `✅ Anzahlungsrechnung verschickt
 Auftrag: ${a.titel} (${a.dealId}), Vertrieb: ${a.verkaeufer}
 Auftragswert netto: ${eur(r.auftragNetto)}
 Anzahlung: ${eur(r.anzahlungBrutto)} brutto, fällig am ${datum(r.faelligAm)}
-Rechnung: ${r.nummer} an ${a.kunde.email}
+Rechnung: ${r.nummer} an ${a.kunde.email} (erstellt in: ${r.quelle})
 KI-Prüfung: ${d.ki.quelle}, ohne Auffälligkeiten
 `;
 return [{

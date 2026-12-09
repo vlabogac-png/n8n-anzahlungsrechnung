@@ -1,6 +1,6 @@
 // Fester E-Mail-Text: bei Rechnungen soll jede Mail gleich und verlässlich sein.
-// Daten kommen aus "Rechnung als HTML", das PDF (binär) aus dem Schritt davor.
-const d = $('Rechnung als HTML').first().json;
+// Daten und PDF kommen vom Eingang: entweder aus PDS oder aus dem selbst erzeugten Demo-PDF.
+const d = $input.first().json;
 const { rechnung: r, auftrag: a, einstellungen: e } = d;
 const eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const datum = (iso) => iso.split('-').reverse().join('.');

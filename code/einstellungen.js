@@ -13,6 +13,16 @@ return [{
       pipedriveBasisUrl: 'https://DEINE-FIRMA.pipedrive.com',
       claudeVerbunden: false,        // true = KI-Prüfung über die Claude-API (Zugangsdaten in n8n hinterlegen)
       mailVersand: false,            // true = Rechnung wirklich per E-Mail verschicken (SMTP / Microsoft 365)
+      pdsVerbunden: false,           // true = Anzahlungsrechnung im ERP (pds) anlegen: Nummer, Buchung und PDF kommen von dort
+      pdsBasisUrl: 'https://PDS-SERVER/api',
+      // Pfade der pds-API. Platzhalter, bis die API-Dokumentation von pds vorliegt.
+      pdsPfade: {
+        auftragSuchen: '/PLATZHALTER/auftraege?externeNummer={dealId}',
+        anzahlungAnlegen: '/PLATZHALTER/auftraege/{auftragId}/anzahlungsrechnungen',
+        belegPdf: '/PLATZHALTER/belege/{belegId}/pdf',
+      },
+      // Eigenes Feld am Pipedrive-Auftrag für die Nummer der Anzahlungsrechnung (Schutz vor doppelten Rechnungen)
+      pipedriveFeldRechnungNr: 'HIER_FELD_ID_ANZAHLUNGSRECHNUNG',
       ausgangOrdner: '__AUSGANG__',          // setzt build_workflow.py auf <Repo>/ausgang
       chromePfad: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
       firma: {

@@ -1,6 +1,6 @@
 ✅ Anzahlungsrechnung verschickt
 Auftrag: PV-Anlage mit Speicher, Familie Becker (4711), Vertrieb: Thomas Weber
 Auftragswert netto: 23.090,00 €
-Anzahlung: 7.000,53 € brutto, fällig am 17.12.2026
-Rechnung: AR-2026-4711 an lena.becker@example.com
+Anzahlung: 7.000,53 € brutto, fällig am 19.12.2026
+Rechnung: AR-2026-4711 an lena.becker@example.com (erstellt in: eigenes PDF (Demo))
 KI-Prüfung: Claude, ohne Auffälligkeiten

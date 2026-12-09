@@ -4,8 +4,8 @@ Kunde: Schreinerei Müller GmbH
 Geplante Anzahlung: 30 % = 23.669,10 € brutto
 
 Gründe:
-• Sonderabsprache laut Vertriebsnotiz: Anzahlung nur 20 % statt der geplanten 30 %. Prozentsatz und Betrag der Rechnung anpassen.
-• Betrag bei 20 % neu berechnen: Netto gesamt 66.300 €, brutto 78.897 € (19 % USt), Anzahlung also 15.779,40 € brutto statt 23.669,10 €.
-• Vereinbarung 'Rest nach Netzanschluss' im Zahlungsplan bzw. in der Schlussrechnung berücksichtigen.
+• Sonderabsprache laut Vertriebsnotiz: Anzahlung nur 20 % statt der geplanten 30 % (vereinbart mit Herrn Müller), Rest nach Netzanschluss.
+• Betrag korrigieren: 20 % von 66.300 € netto bzw. 78.897 € brutto ergibt 15.779,40 € brutto statt 23.669,10 €.
+• Prüfen, ob die Restzahlung nach Netzanschluss im Zahlungsplan bzw. Vertrag hinterlegt ist.
 
 Geprüft von: Claude

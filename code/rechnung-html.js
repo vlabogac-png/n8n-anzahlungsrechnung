@@ -1,6 +1,5 @@
-// Erzeugt die Anzahlungsrechnung als HTML (wird danach zu PDF).
-// Im echten Betrieb vergibt das ERP (PDS) Rechnungsnummer und Beleg – dann wird dieser
-// Schritt durch einen API-Aufruf an PDS ersetzt, der das fertige PDF zurückgibt.
+// Demo-Weg ohne ERP: erzeugt die Anzahlungsrechnung als HTML (wird danach zu PDF).
+// Im Betrieb ist "PDS verbunden?" an, dann legt pds die Rechnung an und liefert das PDF.
 const d = $input.first().json;
 const { rechnung: r, auftrag: a, einstellungen: e } = d;
 const eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
