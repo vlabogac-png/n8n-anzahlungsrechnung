@@ -8,7 +8,7 @@ Eine Arbeitsprobe für einen n8n-Workflow. Sobald in Pipedrive ein Auftrag auf �
 
 1. Pipedrive meldet den gewonnenen Auftrag per Webhook. Der Workflow lädt Auftrag, Kunde, Positionen und Notizen.
 2. Er berechnet die Anzahlung (eingestellt sind 30 Prozent) und prüft, ob alle Pflichtangaben da sind.
-3. Claude liest die freien Notizen am Auftrag und meldet Sonderabsprachen, die eine automatische Rechnung falsch machen würden. Beträge berechnet die KI nie. Ohne API-Schlüssel übernimmt eine einfache Stichwortsuche.
+3. Claude liest die freien Notizen am Auftrag und meldet Sonderabsprachen, die eine automatische Rechnung falsch machen würden. Beträge berechnet die KI nie, und sie bekommt keine Namen oder Adressen, nur Notizen, Positionen und Beträge. Ohne API-Schlüssel übernimmt eine einfache Stichwortsuche.
 4. Ist alles in Ordnung, geht die Rechnung als PDF per Mail raus. Wenn etwas fehlt oder unklar ist, bekommt das Backoffice eine Aufgabe zur Prüfung.
 
 In `beispiele/` liegen zwei Durchläufe, einer mit automatischem Versand und einer, der beim Backoffice landet.

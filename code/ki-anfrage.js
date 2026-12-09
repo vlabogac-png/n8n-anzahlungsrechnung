@@ -3,9 +3,9 @@
 // automatische Rechnung falsch machen würden. Die Antwort kommt als festes JSON.
 const { auftrag, rechnung } = $input.first().json;
 
+// Datenminimierung: Claude bekommt keine Namen, keinen Auftragstitel und keine Adresse,
+// nur was für den Abgleich der Notizen mit der Rechnung nötig ist.
 const daten = {
-  auftrag: auftrag.titel,
-  kunde: auftrag.kunde.firma || auftrag.kunde.name,
   objekt: auftrag.objekt,
   positionen: rechnung.positionen.map(p => `${p.bezeichnung}: ${p.netto} € netto, ${p.steuersatz} % USt`),
   geplanteAnzahlung: `${rechnung.anzahlungProzent} % = ${rechnung.anzahlungBrutto} € brutto, fällig ${rechnung.faelligAm}`,
