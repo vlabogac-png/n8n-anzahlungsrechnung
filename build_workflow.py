@@ -265,7 +265,7 @@ verbinde("Aufgabe fürs Backoffice", "Aufgabe speichern")
 notiz("## 1 · Auslöser\nPipedrive meldet per Webhook, dass ein Auftrag **gewonnen** wurde.\nZum Testen: „Test starten“, Testfall A, B oder C im Knoten „Beispiel-Webhook“ wählen.",
       [-60, -200], 720, 600, 7)
 notiz("## 2 · Auftragsdaten holen\nLive: Auftrag, Kunde, Positionen und Notizen über die Pipedrive-API.\nDemo: drei Testaufträge.\n_Pipedrive-Zweig ohne echtes Konto nicht live getestet. Feld-IDs eintragen._",
-      [880, -280], 1400, 680, 5)
+      [880, -280], 1320, 680, 5)
 notiz("## 3 · Prüfen & berechnen\n**Doppelschutz:** Hat der Auftrag schon eine Anzahlungsrechnung, passiert nichts.\nAnzahlung je Steuersatz (Nullsteuersatz § 12 Abs. 3 UStG für PV + Speicher am Wohnhaus), Pflichtangaben prüfen.\n**Claude liest die Notizen** und meldet Sonderabsprachen. Beträge und Kundentexte kommen nie von der KI.",
       [2240, -280], 1860, 820, 4)
 notiz("## 4 · Rechnung anlegen\n**Oben, Betrieb:** pds legt die Rechnung an (fortlaufende Nummer, Buchung, PDF). Der Betrag wird mit der eigenen Berechnung abgeglichen.\n_pds-Pfade und Feldnamen sind Platzhalter bis zur API-Doku. Getestet mit einer Attrappe._\n**Unten, Demo:** eigenes PDF.",

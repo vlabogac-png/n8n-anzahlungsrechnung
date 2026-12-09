@@ -8,7 +8,7 @@
         "path": "pipedrive/auftrag-gewonnen",
         "options": {}
       },
-      "id": "614172d1-097a-437c-8172-28994fa81162",
+      "id": "df487aff-b209-4457-b98e-1345a635d56f",
       "name": "Pipedrive: Auftrag gewonnen",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -16,11 +16,11 @@
         0,
         0
       ],
-      "webhookId": "c567fa17-71c7-41a3-a761-cbe5a7a1111b"
+      "webhookId": "a1d847b2-27a2-4e90-a8c6-409b57757d25"
     },
     {
       "parameters": {},
-      "id": "a3f2301f-9647-4593-a2b9-cf2e05ddfca2",
+      "id": "e12ffe9a-c532-421e-8155-7844fa3e2a56",
       "name": "Test starten",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -33,7 +33,7 @@
       "parameters": {
         "jsCode": "// Simuliert den Webhook, den Pipedrive schickt, wenn ein Auftrag auf \"gewonnen\" gesetzt wird.\n// Testfall A: Privathaus, alles in Ordnung -> Rechnung geht automatisch raus.\n// Testfall B: Gewerbe mit Sonderabsprache in der Notiz -> geht zur Prüfung ans Backoffice.\n// Testfall C: Auftrag hat schon eine Anzahlungsrechnung -> es passiert nichts.\nconst TESTFALL = 'A';\n\nconst dealId = { A: 4711, B: 4712, C: 4713 }[TESTFALL];\n\nreturn [{\n  json: {\n    body: {\n      meta: { action: 'change', entity: 'deal', version: '2.0' },\n      data: { id: dealId, status: 'won' },\n      previous: { status: 'open' },\n    },\n  },\n}];\n"
       },
-      "id": "ddc5f01d-f623-473a-93df-c3f8cfe8a9b8",
+      "id": "203bd08c-8361-4c6d-98a6-9cff32e853b6",
       "name": "Beispiel-Webhook (Test)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -53,7 +53,7 @@
           },
           "conditions": [
             {
-              "id": "cbbb761f-8017-4efb-8c14-a97004c7754b",
+              "id": "2fb28d6b-0a9a-4fcb-878c-d85ee859465a",
               "leftValue": "={{ $json.body.data.status }}",
               "rightValue": "won",
               "operator": {
@@ -62,7 +62,7 @@
               }
             },
             {
-              "id": "e2d70ac6-5a3d-4b80-a3e5-363e3300b61d",
+              "id": "399963e8-9365-4bf3-9056-dc6e1457a377",
               "leftValue": "={{ $json.body.previous.status }}",
               "rightValue": "won",
               "operator": {
@@ -76,7 +76,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "e9321554-8cbe-44ad-994f-ad8fe6308bdf",
+      "id": "95fc234b-c709-4223-a397-43431b5bd9e4",
       "name": "Nur gewonnene Aufträge",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -89,7 +89,7 @@
       "parameters": {
         "jsCode": "// Zentrale Einstellungen – hier wird der Workflow an den Betrieb angepasst.\n// Im Demo-Modus sind alle externen Systeme aus: Daten kommen aus Testaufträgen,\n// Rechnung, E-Mail und Info an die Geschäftsführung landen als Dateien im Ausgang-Ordner.\nconst webhook = $input.first().json;\n\nreturn [{\n  json: {\n    dealId: webhook.body.data.id,\n    einstellungen: {\n      anzahlungProzent: 30,          // Anteil der Auftragssumme\n      zahlungszielTage: 10,\n      pipedriveVerbunden: false,     // true = Auftragsdaten live aus Pipedrive laden\n      pipedriveBasisUrl: 'https://DEINE-FIRMA.pipedrive.com',\n      claudeVerbunden: false,        // true = KI-Prüfung über die Claude-API (Zugangsdaten in n8n hinterlegen)\n      mailVersand: false,            // true = Rechnung wirklich per E-Mail verschicken (SMTP / Microsoft 365)\n      pdsVerbunden: false,           // true = Anzahlungsrechnung im ERP (pds) anlegen: Nummer, Buchung und PDF kommen von dort\n      pdsBasisUrl: 'https://PDS-SERVER/api',\n      // Pfade der pds-API. Platzhalter, bis die API-Dokumentation von pds vorliegt.\n      pdsPfade: {\n        auftragSuchen: '/PLATZHALTER/auftraege?externeNummer={dealId}',\n        anzahlungAnlegen: '/PLATZHALTER/auftraege/{auftragId}/anzahlungsrechnungen',\n        belegPdf: '/PLATZHALTER/belege/{belegId}/pdf',\n      },\n      // Eigenes Feld am Pipedrive-Auftrag für die Nummer der Anzahlungsrechnung (Schutz vor doppelten Rechnungen)\n      pipedriveFeldRechnungNr: 'HIER_FELD_ID_ANZAHLUNGSRECHNUNG',\n      ausgangOrdner: '/PFAD/ZUM/REPO/ausgang',          // setzt build_workflow.py auf <Repo>/ausgang\n      chromePfad: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',\n      firma: {\n        name: 'Muster Solar GmbH (Beispiel)',\n        zeile: 'Musterstraße 1 · 35000 Musterstadt',\n        mail: 'buchhaltung@example.com',\n        iban: 'DE00 0000 0000 0000 0000 00 (Beispiel)',\n        geschaeftsfuehrungMail: 'gf@example.com',\n      },\n    },\n  },\n}];\n"
       },
-      "id": "afd5e5da-93a2-4dfe-b4f7-7e23a577ceed",
+      "id": "feb7e1b6-37b6-41bb-920f-09fac7ebda94",
       "name": "Einstellungen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -109,7 +109,7 @@
           },
           "conditions": [
             {
-              "id": "cafa9b29-20f5-4dec-ac0e-550833c38f41",
+              "id": "8b1f131a-1a40-4cb5-8842-9728c448550b",
               "leftValue": "={{ $json.einstellungen.pipedriveVerbunden }}",
               "operator": {
                 "type": "boolean",
@@ -124,7 +124,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "82c03296-674b-4616-82b6-72536410d683",
+      "id": "015dfdae-9faa-4d91-b035-f1b4a529bbe4",
       "name": "Pipedrive verbunden?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -140,7 +140,7 @@
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "pipedriveApi"
       },
-      "id": "4ef95693-eb37-4fd1-88bc-1b2d69335b31",
+      "id": "afcbc0a4-7eb4-47ec-834d-dc70cba7d779",
       "name": "Pipedrive: Auftrag laden",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -156,7 +156,7 @@
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "pipedriveApi"
       },
-      "id": "479b3722-5123-4f9e-9acf-106617d50374",
+      "id": "509ca435-bdcb-4613-a6d8-95ccd519737f",
       "name": "Pipedrive: Kunde laden",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -172,7 +172,7 @@
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "pipedriveApi"
       },
-      "id": "788150ee-54b0-4f31-8a75-2ec2059b266d",
+      "id": "9f81cdcd-0709-4894-986b-621e7050bfd8",
       "name": "Pipedrive: Positionen laden",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -188,7 +188,7 @@
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "pipedriveApi"
       },
-      "id": "cc713f82-fbe0-4a1b-b1e4-795a733791c5",
+      "id": "6ea74402-4f74-4e46-aa70-25882f708fad",
       "name": "Pipedrive: Notizen laden",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -201,7 +201,7 @@
       "parameters": {
         "jsCode": "// Führt die Antworten der Pipedrive-API (v2) zu einem einheitlichen Auftrag zusammen.\n// Die IDs der eigenen Felder (Objektart, kWp, Adresse) sind je Pipedrive-Konto verschieden\n// und müssen unten eingetragen werden.\nconst FELDER = {\n  objektart: 'HIER_FELD_ID_OBJEKTART', // Auswahlfeld: Wohngebäude / Gewerbe\n  kwp: 'HIER_FELD_ID_KWP',             // Zahl: Anlagenleistung in kWp\n  strasse: 'HIER_FELD_ID_STRASSE',\n  plz: 'HIER_FELD_ID_PLZ',\n  ort: 'HIER_FELD_ID_ORT',\n};\n\nconst basis = $('Einstellungen').first().json;\nconst deal = $('Pipedrive: Auftrag laden').first().json.data;\nconst person = $('Pipedrive: Kunde laden').first().json.data;\nconst produkte = $('Pipedrive: Positionen laden').first().json.data || [];\nconst notizen = ($('Pipedrive: Notizen laden').first().json.data || []).map(n => n.content.replace(/<[^>]+>/g, ' ').trim());\n\nconst cf = deal.custom_fields || {};\nconst kategorie = (name) => {\n  const n = name.toLowerCase();\n  if (n.includes('speicher')) return 'speicher';\n  if (n.includes('wallbox')) return 'wallbox';\n  if (n.includes('pv') || n.includes('modul') || n.includes('wechselrichter')) return 'pv';\n  return 'sonstiges';\n};\nconst primaerMail = (person.emails || []).find(e => e.primary) || (person.emails || [])[0];\n\nconst auftrag = {\n  dealId: deal.id,\n  titel: deal.title,\n  kunde: {\n    name: person.name,\n    firma: deal.org_name || null,\n    strasse: cf[FELDER.strasse] || null,\n    plz: cf[FELDER.plz] || null,\n    ort: cf[FELDER.ort] || null,\n    email: primaerMail ? primaerMail.value : null,\n  },\n  objekt: { art: cf[FELDER.objektart] || 'unbekannt', kwp: Number(cf[FELDER.kwp]) || null },\n  positionen: produkte.map(p => ({\n    bezeichnung: p.name,\n    menge: p.quantity,\n    einzelpreisNetto: p.item_price,\n    kategorie: kategorie(p.name),\n  })),\n  notizen,\n  verkaeufer: deal.owner_name || '',\n  anzahlungsrechnungNr: cf[basis.einstellungen.pipedriveFeldRechnungNr] || null,\n};\n\nreturn [{ json: { dealId: basis.dealId, einstellungen: basis.einstellungen, auftrag } }];\n"
       },
-      "id": "f31aa157-13db-4afd-be5d-ad25b5a912c9",
+      "id": "8e97ae01-dcc3-42a9-9a3e-7b4d83161fa4",
       "name": "Pipedrive-Daten zusammenführen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -214,7 +214,7 @@
       "parameters": {
         "jsCode": "// Demo-Ersatz für die drei Pipedrive-Abfragen (Auftrag, Kunde, Positionen).\n// Liefert dieselbe Struktur wie \"Pipedrive-Daten zusammenführen\".\nconst { dealId, einstellungen } = $input.first().json;\n\nconst testauftraege = {\n  4711: {\n    titel: 'PV-Anlage mit Speicher, Familie Becker',\n    kunde: { name: 'Lena Becker', firma: null, strasse: 'Am Lahnufer 12', plz: '35091', ort: 'Cölbe', email: 'lena.becker@example.com' },\n    objekt: { art: 'Wohngebäude', kwp: 9.96 },\n    positionen: [\n      { bezeichnung: 'PV-Anlage 9,96 kWp (24 Module à 415 Wp, Wechselrichter) inkl. Montage', menge: 1, einzelpreisNetto: 14900, kategorie: 'pv' },\n      { bezeichnung: 'Batteriespeicher 10 kWh inkl. Einbau', menge: 1, einzelpreisNetto: 6900, kategorie: 'speicher' },\n      { bezeichnung: 'Wallbox 11 kW inkl. Installation', menge: 1, einzelpreisNetto: 1290, kategorie: 'wallbox' },\n    ],\n    notizen: ['Kundin möchte per E-Mail kontaktiert werden. Montage frühestens ab Februar.'],\n    verkaeufer: 'Thomas Weber',\n    anzahlungsrechnungNr: null,\n  },\n  4712: {\n    titel: 'PV-Anlage Hallendach, Schreinerei Müller',\n    kunde: { name: 'Klaus Müller', firma: 'Schreinerei Müller GmbH', strasse: 'Industriestraße 8', plz: '35039', ort: 'Marburg', email: 'info@schreinerei-mueller.example.com' },\n    objekt: { art: 'Gewerbe', kwp: 45.2 },\n    positionen: [\n      { bezeichnung: 'PV-Anlage 45,2 kWp Hallendach inkl. Montage', menge: 1, einzelpreisNetto: 48500, kategorie: 'pv' },\n      { bezeichnung: 'Batteriespeicher 30 kWh inkl. Einbau', menge: 1, einzelpreisNetto: 17800, kategorie: 'speicher' },\n    ],\n    notizen: ['Mit Herrn Müller beim Termin vereinbart: Anzahlung nur 20 %, Rest nach Netzanschluss.'],\n    verkaeufer: 'Sandra Klein',\n    anzahlungsrechnungNr: null,\n  },\n  4713: {\n    titel: 'PV-Anlage, Familie Schneider',\n    kunde: { name: 'Jonas Schneider', firma: null, strasse: 'Lindenweg 3', plz: '35260', ort: 'Stadtallendorf', email: 'j.schneider@example.com' },\n    objekt: { art: 'Wohngebäude', kwp: 8.3 },\n    positionen: [\n      { bezeichnung: 'PV-Anlage 8,3 kWp (20 Module à 415 Wp, Wechselrichter) inkl. Montage', menge: 1, einzelpreisNetto: 12900, kategorie: 'pv' },\n    ],\n    notizen: [],\n    verkaeufer: 'Thomas Weber',\n    // Auftrag wurde wieder geöffnet und erneut auf gewonnen gesetzt. Die Rechnung gibt es schon.\n    anzahlungsrechnungNr: 'AR-2026-00031',\n  },\n};\n\nconst auftrag = testauftraege[dealId];\nif (!auftrag) throw new Error(`Kein Testauftrag mit der Nummer ${dealId}`);\n\nreturn [{ json: { dealId, einstellungen, auftrag: { dealId, ...auftrag } } }];\n"
       },
-      "id": "2993e7d1-863b-4ca5-b07b-bea4a7bc6665",
+      "id": "7c46f4e8-4f18-4d44-8ea5-aa3eb8f54edb",
       "name": "Beispieldaten (Demo)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -234,7 +234,7 @@
           },
           "conditions": [
             {
-              "id": "ef3f2b3c-2172-48c5-be08-6496c3db24fd",
+              "id": "f8ecb977-c238-4dba-afa8-d4dc84490634",
               "leftValue": "={{ $json.auftrag.anzahlungsrechnungNr }}",
               "rightValue": "",
               "operator": {
@@ -249,7 +249,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "cb64a722-513d-47f0-a539-675a68331c84",
+      "id": "1b2f8688-0e0f-44c8-9776-680c7b253c83",
       "name": "Schon abgerechnet?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -262,7 +262,7 @@
       "parameters": {
         "jsCode": "// Am Auftrag steht schon eine Anzahlungsrechnung (z. B. Auftrag wieder geöffnet und erneut gewonnen).\n// Es wird nichts verschickt. Im Demo-Modus landet ein kurzer Vermerk im Ausgang-Ordner.\nconst d = $input.first().json;\nconst text = `Keine neue Anzahlungsrechnung: Auftrag ${d.auftrag.dealId} hat schon die Rechnung ${d.auftrag.anzahlungsrechnungNr}.\\n`;\nreturn [{\n  json: d,\n  binary: { data: { data: Buffer.from(text).toString('base64'), mimeType: 'text/plain', fileName: `Auftrag-${d.auftrag.dealId}-schon-abgerechnet.txt` } },\n}];\n"
       },
-      "id": "9e96b906-cb2d-4e67-8245-b30f7adb1518",
+      "id": "63ca9726-6ef6-4563-a8fa-f3ca1039a3f5",
       "name": "Nichts tun: Rechnung gibt es schon",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -278,7 +278,7 @@
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "c78d337e-5384-4a10-aa8e-119cf1505ad5",
+      "id": "4327e000-b096-49ca-b3cc-346de996aef0",
       "name": "Vermerk speichern",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -291,7 +291,7 @@
       "parameters": {
         "jsCode": "// Berechnet die Anzahlung je Steuersatz und prüft, ob alle Pflichtangaben da sind.\n// Nullsteuersatz (§ 12 Abs. 3 UStG): PV-Module, Wechselrichter, Speicher und deren Montage\n// auf oder bei Wohngebäuden, bis 30 kWp gilt die Voraussetzung als erfüllt.\n// Wallbox und sonstige Leistungen: 19 %.\nconst { einstellungen, auftrag } = $input.first().json;\nconst r2 = (x) => Math.round(x * 100) / 100;\n\nconst nullsteuerMoeglich = auftrag.objekt.art === 'Wohngebäude' && auftrag.objekt.kwp !== null && auftrag.objekt.kwp <= 30;\nconst steuersatz = (pos) => (nullsteuerMoeglich && ['pv', 'speicher'].includes(pos.kategorie)) ? 0 : 19;\n\nconst positionen = auftrag.positionen.map(p => ({\n  ...p,\n  netto: r2(p.menge * p.einzelpreisNetto),\n  steuersatz: steuersatz(p),\n}));\n\nconst gruppen = {};\nfor (const p of positionen) {\n  gruppen[p.steuersatz] = gruppen[p.steuersatz] || { steuersatz: p.steuersatz, auftragNetto: 0 };\n  gruppen[p.steuersatz].auftragNetto = r2(gruppen[p.steuersatz].auftragNetto + p.netto);\n}\nconst pct = einstellungen.anzahlungProzent;\nconst steuerzeilen = Object.values(gruppen).map(g => {\n  const anzahlungNetto = r2(g.auftragNetto * pct / 100);\n  const ust = r2(anzahlungNetto * g.steuersatz / 100);\n  return { ...g, anzahlungNetto, ust, anzahlungBrutto: r2(anzahlungNetto + ust) };\n});\n\nconst summe = (k) => r2(steuerzeilen.reduce((s, z) => s + z[k], 0));\nconst heute = new Date();\nconst faellig = new Date(heute.getTime() + einstellungen.zahlungszielTage * 86400000);\nconst iso = (d) => d.toISOString().slice(0, 10);\n\n// Pflichtangaben prüfen – fehlt etwas, geht der Auftrag an das Backoffice statt an den Kunden.\nconst fehlende = [];\nif (!auftrag.kunde.email) fehlende.push('E-Mail-Adresse des Kunden fehlt');\nif (!auftrag.kunde.strasse || !auftrag.kunde.plz || !auftrag.kunde.ort) fehlende.push('Rechnungsadresse unvollständig');\nif (positionen.length === 0) fehlende.push('Keine Positionen am Auftrag');\nif (summe('auftragNetto') <= 0) fehlende.push('Auftragssumme ist 0');\nif (auftrag.objekt.kwp === null) fehlende.push('Anlagenleistung (kWp) fehlt – Steuersatz nicht sicher bestimmbar');\n\nconst rechnung = {\n  nummer: `AR-${heute.getFullYear()}-${auftrag.dealId}`,\n  datum: iso(heute),\n  faelligAm: iso(faellig),\n  anzahlungProzent: pct,\n  nullsteuerHinweis: steuerzeilen.some(z => z.steuersatz === 0),\n  positionen,\n  steuerzeilen,\n  auftragNetto: summe('auftragNetto'),\n  anzahlungNetto: summe('anzahlungNetto'),\n  ust: summe('ust'),\n  anzahlungBrutto: summe('anzahlungBrutto'),\n};\n\nreturn [{ json: { einstellungen, auftrag, rechnung, pruefung: { fehlende } } }];\n"
       },
-      "id": "d6b90f33-dd20-42f0-8790-ffac14733cd6",
+      "id": "f2857b19-f06f-4429-8fc9-7d056a5fc04f",
       "name": "Anzahlung berechnen & prüfen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -311,7 +311,7 @@
           },
           "conditions": [
             {
-              "id": "78f3e2cf-fb4a-4f38-b0ca-4d97424bf34a",
+              "id": "ed5bd4f8-4798-4536-9245-2fef2322d674",
               "leftValue": "={{ $json.einstellungen.claudeVerbunden }}",
               "operator": {
                 "type": "boolean",
@@ -326,7 +326,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "3135ddc1-99a7-43ac-9fd7-d1a53800cb29",
+      "id": "169f5c30-847f-4476-a9aa-e83f5f2bff47",
       "name": "Claude verbunden?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -339,7 +339,7 @@
       "parameters": {
         "jsCode": "// Baut die Anfrage an Claude. Beträge und Kundentexte kommen nie von der KI –\n// sie liest nur die freien Notizen am Auftrag und meldet Sonderabsprachen, die eine\n// automatische Rechnung falsch machen würden. Die Antwort kommt als festes JSON.\nconst { auftrag, rechnung } = $input.first().json;\n\n// Datenminimierung: Claude bekommt keine Namen, keinen Auftragstitel und keine Adresse,\n// nur was für den Abgleich der Notizen mit der Rechnung nötig ist.\nconst daten = {\n  objekt: auftrag.objekt,\n  positionen: rechnung.positionen.map(p => `${p.bezeichnung}: ${p.netto} € netto, ${p.steuersatz} % USt`),\n  geplanteAnzahlung: `${rechnung.anzahlungProzent} % = ${rechnung.anzahlungBrutto} € brutto, fällig ${rechnung.faelligAm}`,\n  notizen: auftrag.notizen,\n};\n\nconst anfrage = {\n  model: 'claude-opus-5-5',\n  max_tokens: 2000,\n  fallbacks: 'default',\n  output_config: {\n    effort: 'low',\n    format: {\n      type: 'json_schema',\n      schema: {\n        type: 'object',\n        properties: {\n          freigabe: { type: 'boolean', description: 'true, wenn die Anzahlungsrechnung genau so automatisch verschickt werden kann' },\n          hinweise: { type: 'array', items: { type: 'string' }, description: 'Konkrete Punkte, die ein Mensch prüfen sollte' },\n        },\n        required: ['freigabe', 'hinweise'],\n        additionalProperties: false,\n      },\n    },\n  },\n  system:\n    'Du prüfst Aufträge eines Solar-Fachbetriebs, bevor automatisch eine Anzahlungsrechnung verschickt wird. ' +\n    'Lies die Notizen des Vertriebs und vergleiche sie mit der geplanten Rechnung. ' +\n    'Gib freigabe=false nur bei echten Widersprüchen oder Sonderabsprachen, die Betrag, Prozentsatz, Fälligkeit, ' +\n    'Rechnungsempfänger oder Steuersatz betreffen. Organisatorische Notizen (Termine, Kontaktwunsch) sind kein Grund. ' +\n    'Formuliere Hinweise kurz und konkret auf Deutsch.',\n  messages: [{ role: 'user', content: JSON.stringify(daten, null, 2) }],\n};\n\nreturn [{ json: { ...$input.first().json, anfrage } }];\n"
       },
-      "id": "8581b1f7-3edc-481f-b0b8-2a857fd2bbc8",
+      "id": "f1441b52-a461-4c8b-b0a8-f1d0ebc0b938",
       "name": "KI-Anfrage vorbereiten",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -372,7 +372,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.anfrage) }}"
       },
-      "id": "403bdfda-b359-44f4-98b1-1696467a5cae",
+      "id": "28cb6ba8-4bbc-4783-8a9b-f339014cbb1d",
       "name": "Claude: Notizen prüfen",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -380,19 +380,13 @@
         3240,
         -60
       ],
-      "onError": "continueRegularOutput",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "fDsVd3IsGxTvJRy6",
-          "name": "Header Auth account"
-        }
-      }
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "jsCode": "// Liest die Antwort von Claude aus. Bei Ablehnung, Abbruch oder unlesbarer Antwort\n// gilt: lieber ein Mensch schaut drauf, als dass eine falsche Rechnung rausgeht.\nconst vorher = $('KI-Anfrage vorbereiten').first().json;\nconst antwort = $input.first().json;\n\nlet ki;\ntry {\n  if (antwort.error) throw new Error(antwort.error.message || JSON.stringify(antwort.error));\n  if (antwort.stop_reason === 'refusal') throw new Error('KI hat die Anfrage abgelehnt');\n  if (antwort.stop_reason === 'max_tokens') throw new Error('Antwort der KI abgeschnitten');\n  const text = (antwort.content || []).find(b => b.type === 'text');\n  if (!text) throw new Error('Keine Textantwort der KI');\n  const json = JSON.parse(text.text);\n  ki = { quelle: 'Claude', freigabe: json.freigabe === true, hinweise: json.hinweise || [] };\n} catch (e) {\n  ki = { quelle: 'Claude', freigabe: false, hinweise: [`KI-Prüfung fehlgeschlagen: ${e.message}`] };\n}\n\nconst { anfrage, ...rest } = vorher;\nreturn [{ json: { ...rest, ki } }];\n"
       },
-      "id": "77bc223b-a09e-4b3f-810b-c3fb7fabdc78",
+      "id": "dee4d0ca-9856-4df7-aeda-cdcf5b355c6f",
       "name": "KI-Antwort auslesen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -405,7 +399,7 @@
       "parameters": {
         "jsCode": "// Ersatz, solange Claude nicht verbunden ist: einfache Stichwortsuche in den Notizen.\n// Findet nur bekannte Formulierungen – die KI versteht auch freie Sätze.\nconst daten = $input.first().json;\nconst stichworte = /anzahlung|prozent|%|rabatt|skonto|nachlass|rechnung an|ratenzahlung|vereinbart|abweichend/i;\nconst treffer = daten.auftrag.notizen.filter(n => stichworte.test(n));\n\nconst ki = {\n  quelle: 'Stichwortsuche (ohne KI)',\n  freigabe: treffer.length === 0,\n  hinweise: treffer.map(n => `Notiz mit möglicher Sonderabsprache: „${n}“`),\n};\n\nreturn [{ json: { ...daten, ki } }];\n"
       },
-      "id": "6e0ba8e7-a475-412b-863f-19d3d23e88bc",
+      "id": "7f512e74-1ce9-460e-826f-eaa1d20c9b6f",
       "name": "Stichwortsuche (ohne KI)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -418,7 +412,7 @@
       "parameters": {
         "jsCode": "// Zusammenführen: Pflichtangaben vollständig UND keine Sonderabsprache -> automatischer Versand.\nconst daten = $input.first().json;\nconst gruende = [...daten.pruefung.fehlende, ...daten.ki.hinweise];\n\nreturn [{\n  json: {\n    ...daten,\n    freigabe: daten.pruefung.fehlende.length === 0 && daten.ki.freigabe,\n    gruende,\n  },\n}];\n"
       },
-      "id": "c8bca19d-4f16-40bf-90b7-94f2620de8f9",
+      "id": "eb27508d-1d8e-42be-adbd-0920d98dfb7b",
       "name": "Freigabe entscheiden",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -438,7 +432,7 @@
           },
           "conditions": [
             {
-              "id": "3aa4e9f3-409e-491a-8251-49fff975ba17",
+              "id": "eca97eab-e855-4f7a-a1ba-cdc7d38ee5e0",
               "leftValue": "={{ $json.freigabe }}",
               "operator": {
                 "type": "boolean",
@@ -453,7 +447,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "11d5d1ad-852d-4125-b90d-b55c7c59fef0",
+      "id": "f97427db-39a6-499e-928a-d19e11b5107d",
       "name": "Automatisch versenden?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -473,7 +467,7 @@
           },
           "conditions": [
             {
-              "id": "88952367-0291-4899-83f6-017a49997e40",
+              "id": "745824d1-c86e-432b-91aa-b9e0c70fdea7",
               "leftValue": "={{ $json.einstellungen.pdsVerbunden }}",
               "operator": {
                 "type": "boolean",
@@ -488,7 +482,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "4ec56c7c-1a22-4c8e-8b1e-3d1f6341ab55",
+      "id": "ccb47eed-24f8-45b1-aa01-04a4d60cb206",
       "name": "PDS verbunden?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -501,7 +495,7 @@
       "parameters": {
         "jsCode": "// Baut die Adresse, unter der der passende Auftrag in pds gesucht wird.\n// Pfade und Feldnamen der pds-API sind Platzhalter (siehe Einstellungen), bis die Doku vorliegt.\nconst d = $input.first().json;\nconst e = d.einstellungen;\nconst suchUrl = e.pdsBasisUrl + e.pdsPfade.auftragSuchen.replace('{dealId}', encodeURIComponent(d.auftrag.dealId));\nreturn [{ json: { ...d, pds: { suchUrl } } }];\n"
       },
-      "id": "6b81932f-3d3f-4e44-a65f-bd279d2256e1",
+      "id": "36dbd96d-47da-40e2-a9b6-5b86deb5d8d4",
       "name": "PDS: Adressen vorbereiten",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -517,7 +511,7 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
       },
-      "id": "1d4aca47-9cd0-4250-a272-28f4b2faafc7",
+      "id": "1446cf35-ad91-4d60-8d5d-ea25dae517d0",
       "name": "PDS: Auftrag suchen",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -531,7 +525,7 @@
       "parameters": {
         "jsCode": "// Nimmt den gefundenen pds-Auftrag und baut die Anfrage für die Anzahlungsrechnung.\n// pds rechnet Beträge und Steuern selbst, vergibt die fortlaufende Rechnungsnummer und bucht den Beleg.\nconst d = $('PDS: Adressen vorbereiten').first().json;\nconst e = d.einstellungen;\nconst antwort = $input.first().json;\n\n// PLATZHALTER: Aufbau der Antwort laut pds-Doku anpassen\nconst treffer = antwort.data || antwort.items || [];\nif (treffer.length !== 1) {\n  throw new Error(`${treffer.length} pds-Aufträge zur Pipedrive-Nummer ${d.auftrag.dealId} gefunden, erwartet genau einen`);\n}\nconst auftragId = treffer[0].id;\n\nconst anlegenUrl = e.pdsBasisUrl + e.pdsPfade.anzahlungAnlegen.replace('{auftragId}', encodeURIComponent(auftragId));\nconst body = { // PLATZHALTER-Felder\n  prozent: d.rechnung.anzahlungProzent,\n  zahlungszielTage: e.zahlungszielTage,\n  text: `Anzahlung ${d.rechnung.anzahlungProzent} % laut Auftragsbestätigung`,\n};\nreturn [{ json: { ...d, pds: { ...d.pds, auftragId, anlegenUrl, body } } }];\n"
       },
-      "id": "833bf9a8-bf8f-48fc-9046-ee40079e7de2",
+      "id": "94128bb2-b2d9-4b1a-a756-2100e34cfce2",
       "name": "PDS: Rechnung vorbereiten",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -552,7 +546,7 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
       },
-      "id": "09ada592-b27f-4257-910e-b915e3fe64f2",
+      "id": "dc1807bc-739a-455a-9be7-db357c532f4d",
       "name": "PDS: Anzahlungsrechnung anlegen",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -566,7 +560,7 @@
       "parameters": {
         "jsCode": "// Liest die angelegte Rechnung aus der pds-Antwort (PLATZHALTER-Feldnamen).\nconst d = $('PDS: Rechnung vorbereiten').first().json;\nconst e = d.einstellungen;\nconst beleg = $input.first().json.data || $input.first().json;\nif (!beleg.id || !beleg.nummer) throw new Error('pds hat keine Belegnummer zurückgegeben');\n\nconst pdfUrl = e.pdsBasisUrl + e.pdsPfade.belegPdf.replace('{belegId}', encodeURIComponent(beleg.id));\nreturn [{ json: { ...d, pds: { ...d.pds, belegId: beleg.id, nummer: beleg.nummer, betragBrutto: Number(beleg.betragBrutto), pdfUrl } } }];\n"
       },
-      "id": "ec8113c7-f5c6-4e52-935a-020161be39ce",
+      "id": "e59deca1-e319-47ec-a37b-b0f08e22383a",
       "name": "PDS: Antwort auslesen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -589,7 +583,7 @@
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
       },
-      "id": "0ace2e96-386d-47e7-9d21-29b2cc17c7e2",
+      "id": "ade7f85a-08e8-486a-b34c-544cd8152f95",
       "name": "PDS: Rechnung als PDF holen",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -603,7 +597,7 @@
       "parameters": {
         "jsCode": "// Vergleicht den Betrag aus pds mit der eigenen Berechnung aus Teil 3.\n// Weicht er ab, geht nichts an den Kunden und das Backoffice schaut drauf.\nconst d = $('PDS: Antwort auslesen').first().json;\nconst pdf = $input.first().binary.data;\nconst abweichung = Math.round((d.pds.betragBrutto - d.rechnung.anzahlungBrutto) * 100) / 100;\nconst betragStimmt = Math.abs(abweichung) < 0.01;\nconst eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });\n\nconst gruende = betragStimmt ? [] : [\n  `Betrag aus pds (${eur(d.pds.betragBrutto)}) weicht von der eigenen Berechnung (${eur(d.rechnung.anzahlungBrutto)}) ab.`,\n  `Rechnung ${d.pds.nummer} ist in pds angelegt, aber nicht verschickt.`,\n];\nreturn [{\n  json: { ...d, rechnung: { ...d.rechnung, nummer: d.pds.nummer, quelle: 'pds' }, betragStimmt, gruende },\n  binary: { data: { ...pdf, fileName: `${d.pds.nummer}.pdf`, mimeType: 'application/pdf' } },\n}];\n"
       },
-      "id": "b9aca0fa-d347-4f2b-b15f-2492152f355c",
+      "id": "2f942da5-71c0-4eec-a949-96cb31b08fd4",
       "name": "Betrag abgleichen",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -623,7 +617,7 @@
           },
           "conditions": [
             {
-              "id": "3d3382f9-ff3f-47f0-9b60-e2e9bc62066f",
+              "id": "8f900404-58a4-4ce0-9c77-65d0ea0b049f",
               "leftValue": "={{ $json.betragStimmt }}",
               "operator": {
                 "type": "boolean",
@@ -638,7 +632,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "b4463a8f-fe2e-4965-9390-3edfac29cd12",
+      "id": "39409407-8631-4337-a480-6f297508484a",
       "name": "Betrag stimmt?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -651,7 +645,7 @@
       "parameters": {
         "jsCode": "// Ein pds-Schritt ist fehlgeschlagen: nichts geht an den Kunden, das Backoffice bekommt eine Aufgabe.\nconst d = $('PDS: Adressen vorbereiten').first().json;\nconst f = $input.first().json;\nconst meldung = typeof f.error === 'string' ? f.error : (f.error?.message || f.message || JSON.stringify(f));\n\nlet angelegt = null;\ntry { angelegt = $('PDS: Antwort auslesen').first().json.pds.nummer; } catch (e) { /* Rechnung noch nicht angelegt */ }\n\nconst gruende = [`pds-Schnittstelle: ${meldung}`];\nif (angelegt) gruende.push(`Rechnung ${angelegt} ist in pds schon angelegt. Nicht neu anlegen, nur prüfen und versenden.`);\nreturn [{ json: { ...d, gruende } }];\n"
       },
-      "id": "19968fa9-7f2c-4a3f-bc34-65d6e313a52d",
+      "id": "67b0cb61-66a4-4451-ae18-97037abd28ab",
       "name": "PDS-Fehler fürs Backoffice",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -664,7 +658,7 @@
       "parameters": {
         "jsCode": "// Demo-Weg ohne ERP: erzeugt die Anzahlungsrechnung als HTML (wird danach zu PDF).\n// Im Betrieb ist \"PDS verbunden?\" an, dann legt pds die Rechnung an und liefert das PDF.\nconst d = $input.first().json;\nconst { rechnung: r, auftrag: a, einstellungen: e } = d;\nconst eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });\nconst datum = (iso) => iso.split('-').reverse().join('.');\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\n\nconst posZeilen = r.positionen.map(p => `\n  <tr><td>${esc(p.bezeichnung)}</td><td class=\"r\">${p.steuersatz} %</td><td class=\"r\">${eur(p.netto)}</td></tr>`).join('');\nconst steuerZeilen = r.steuerzeilen.map(z => `\n  <tr><td>Anzahlung ${r.anzahlungProzent} % auf ${eur(z.auftragNetto)} (${z.steuersatz} % USt)</td>\n      <td class=\"r\">${eur(z.anzahlungNetto)}</td><td class=\"r\">${eur(z.ust)}</td><td class=\"r\">${eur(z.anzahlungBrutto)}</td></tr>`).join('');\n\nconst html = `<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><title>${r.nummer}</title>\n<style>\n @page{size:A4;margin:18mm 18mm 16mm}\n body{font-family:-apple-system,\"Helvetica Neue\",Arial,sans-serif;font-size:10pt;color:#191919;line-height:1.45}\n .kopf{display:flex;justify-content:space-between;border-bottom:2px solid #191919;padding-bottom:5mm}\n .firma{font-weight:700;letter-spacing:.15em;text-transform:uppercase}\n .klein{font-size:8.5pt;color:#6f6e69}\n .adresse{margin:12mm 0 10mm}\n h1{font-size:15pt;margin:0 0 2mm}\n .meta td{padding:0 8mm 0 0}\n table.t{width:100%;border-collapse:collapse;margin-top:6mm}\n table.t th{text-align:left;font-size:8.5pt;color:#6f6e69;border-bottom:1px solid #191919;padding:1.5mm 0}\n table.t td{border-bottom:1px solid #e9e9e7;padding:1.8mm 0;vertical-align:top}\n .r{text-align:right;white-space:nowrap;padding-left:4mm}\n table.t th.r{text-align:right}\n .summe td{font-weight:700;border-bottom:2px solid #191919}\n .hinweis{margin-top:8mm;font-size:9pt}\n</style></head><body>\n<div class=\"kopf\"><div><div class=\"firma\">${esc(e.firma.name)}</div><div class=\"klein\">${esc(e.firma.zeile)}</div></div>\n<div class=\"klein\" style=\"text-align:right\">${esc(e.firma.mail)}</div></div>\n<div class=\"adresse\"><div class=\"klein\">${esc(e.firma.name)} · ${esc(e.firma.zeile)}</div>\n${a.kunde.firma ? esc(a.kunde.firma) + '<br>' : ''}${esc(a.kunde.name)}<br>${esc(a.kunde.strasse)}<br>${esc(a.kunde.plz)} ${esc(a.kunde.ort)}</div>\n<h1>Anzahlungsrechnung</h1>\n<table class=\"meta\"><tr><td>Rechnungsnr.: <b>${r.nummer}</b></td><td>Datum: ${datum(r.datum)}</td><td>Auftrag: ${a.dealId}</td></tr></table>\n<p>Guten Tag ${esc(a.kunde.name)},</p>\n<p>vielen Dank für Ihren Auftrag „${esc(a.titel)}“. Wie vereinbart berechnen wir eine Anzahlung von ${r.anzahlungProzent} % der Auftragssumme.</p>\n<table class=\"t\"><tr><th>Auftragsumfang</th><th class=\"r\">USt</th><th class=\"r\">Netto</th></tr>${posZeilen}\n<tr><td><b>Auftragssumme netto</b></td><td></td><td class=\"r\"><b>${eur(r.auftragNetto)}</b></td></tr></table>\n<table class=\"t\"><tr><th>Anzahlung</th><th class=\"r\">Netto</th><th class=\"r\">USt</th><th class=\"r\">Brutto</th></tr>${steuerZeilen}\n<tr class=\"summe\"><td>Zu zahlen</td><td class=\"r\">${eur(r.anzahlungNetto)}</td><td class=\"r\">${eur(r.ust)}</td><td class=\"r\">${eur(r.anzahlungBrutto)}</td></tr></table>\n<div class=\"hinweis\">\n<p>Bitte überweisen Sie <b>${eur(r.anzahlungBrutto)}</b> bis zum <b>${datum(r.faelligAm)}</b> auf ${esc(e.firma.iban)}, Verwendungszweck ${r.nummer}.</p>\n${r.nullsteuerHinweis ? '<p>Für Photovoltaikanlage und Speicher gilt der Nullsteuersatz nach § 12 Abs. 3 UStG.</p>' : ''}\n<p>Die Anzahlung wird in der Schlussrechnung verrechnet.</p>\n<p class=\"klein\">Beispielrechnung, erstellt automatisch mit n8n (Arbeitsprobe).</p></div>\n</body></html>`;\n\nreturn [{\n  json: { ...d, dateien: { html: `${e.ausgangOrdner}/${r.nummer}.html`, pdf: `${e.ausgangOrdner}/${r.nummer}.pdf` } },\n  binary: { data: { data: Buffer.from(html).toString('base64'), mimeType: 'text/html', fileName: `${r.nummer}.html` } },\n}];\n"
       },
-      "id": "40fce085-692b-4a77-9cba-cc53173d7cb8",
+      "id": "c99f4217-6b03-4dcb-a006-f8d95c8db642",
       "name": "Rechnung als HTML",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -680,7 +674,7 @@
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "20564f1a-f91b-46b9-959f-334c7010738c",
+      "id": "3670b39b-0799-48f6-be50-2096fafaf0db",
       "name": "HTML speichern",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -693,7 +687,7 @@
       "parameters": {
         "command": "=\"{{ $('Einstellungen').first().json.einstellungen.chromePfad }}\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=\"{{ $('Rechnung als HTML').first().json.dateien.pdf }}\" \"file://{{ $('Rechnung als HTML').first().json.dateien.html }}\""
       },
-      "id": "b222fc80-79e0-4184-ad13-1a1e4cde5e46",
+      "id": "1754ed86-355b-4eb7-ace9-c413ccdd9ea4",
       "name": "PDF erzeugen",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -708,7 +702,7 @@
         "fileSelector": "={{ $('Rechnung als HTML').first().json.dateien.pdf }}",
         "options": {}
       },
-      "id": "2e170465-6840-4be6-ada3-f1848857fd71",
+      "id": "ec4dff2f-64c7-4042-aa2b-69f4e2eba502",
       "name": "PDF laden",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -721,7 +715,7 @@
       "parameters": {
         "jsCode": "// Demo-Weg: Rechnungsdaten und das selbst erzeugte PDF für den Versand zusammenlegen.\nconst d = $('Rechnung als HTML').first().json;\nreturn [{\n  json: { ...d, rechnung: { ...d.rechnung, quelle: 'eigenes PDF (Demo)' } },\n  binary: $input.first().binary,\n}];\n"
       },
-      "id": "195110f1-5b21-41c0-ac93-2f9337604e1a",
+      "id": "cf7ea7db-8886-4916-b179-351691bd5700",
       "name": "Rechnung bereit (Demo)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -734,7 +728,7 @@
       "parameters": {
         "jsCode": "// Fester E-Mail-Text: bei Rechnungen soll jede Mail gleich und verlässlich sein.\n// Daten und PDF kommen vom Eingang: entweder aus PDS oder aus dem selbst erzeugten Demo-PDF.\nconst d = $input.first().json;\nconst { rechnung: r, auftrag: a, einstellungen: e } = d;\nconst eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });\nconst datum = (iso) => iso.split('-').reverse().join('.');\nconst anrede = `Guten Tag ${a.kunde.name}`;\n\nconst betreff = `Ihre Anzahlungsrechnung ${r.nummer} – ${a.titel}`;\nconst text = `${anrede},\n\nvielen Dank für Ihr Vertrauen! Im Anhang finden Sie die Anzahlungsrechnung ${r.nummer} über ${eur(r.anzahlungBrutto)}.\nBitte überweisen Sie den Betrag bis zum ${datum(r.faelligAm)}. Sobald die Anzahlung eingegangen ist, melden wir uns mit dem Montagetermin.\n\nBei Fragen erreichen Sie uns unter ${e.firma.mail}.\n\nViele Grüße\nIhr Team von ${e.firma.name}`;\n\nreturn [{\n  json: { ...d, mail: { an: a.kunde.email, betreff, text } },\n  binary: $input.first().binary,\n}];\n"
       },
-      "id": "3f1f2d30-2480-4e56-a188-5a23f7e35960",
+      "id": "7c6db289-1890-4790-9fb8-f7e0d2261231",
       "name": "E-Mail-Text",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -754,7 +748,7 @@
           },
           "conditions": [
             {
-              "id": "56843573-8788-4f13-8edb-8c19be2a4631",
+              "id": "7a496dbb-1ec2-4f75-acc5-2b01b7158ed8",
               "leftValue": "={{ $json.einstellungen.mailVersand }}",
               "operator": {
                 "type": "boolean",
@@ -769,7 +763,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "43952cf8-d679-46ce-8024-c86592be4700",
+      "id": "3caae4a4-8b79-42bb-af02-0279a5adf547",
       "name": "E-Mail-Versand aktiv?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -789,7 +783,7 @@
           "attachments": "data"
         }
       },
-      "id": "e40d05b1-ea30-4fc8-8704-251fd1c03cbd",
+      "id": "041c8139-10a6-41fc-9989-98091eae3487",
       "name": "E-Mail senden",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
@@ -802,7 +796,7 @@
       "parameters": {
         "jsCode": "// Demo-Modus: statt zu versenden wird die E-Mail als Datei abgelegt.\nconst d = $input.first().json;\nconst vorschau = `An: ${d.mail.an}\nBetreff: ${d.mail.betreff}\nAnhang: ${d.rechnung.nummer}.pdf\n\n${d.mail.text}\n`;\nreturn [{\n  json: d,\n  binary: { data: { data: Buffer.from(vorschau).toString('base64'), mimeType: 'text/plain', fileName: `${d.rechnung.nummer}-email.txt` } },\n}];\n"
       },
-      "id": "3bcb5fe2-3cbf-4fc2-9c22-56f33a6a646b",
+      "id": "f5c73d1c-92a8-4741-914d-35bd0d7b6e33",
       "name": "E-Mail-Vorschau (Demo)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -818,7 +812,7 @@
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "a47086d8-1a69-4fe8-bbf5-b94b3f11a0fc",
+      "id": "c6714703-e997-4dfc-94f5-67e475c50475",
       "name": "E-Mail-Vorschau speichern",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -831,7 +825,7 @@
       "parameters": {
         "jsCode": "// Kurze Info an die Geschäftsführung (im Betrieb: Teams-Nachricht; im Demo-Modus: Datei).\nconst d = $('E-Mail-Text').first().json;\nconst { rechnung: r, auftrag: a } = d;\nconst eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });\nconst datum = (iso) => iso.split('-').reverse().join('.');\n\nconst text = `✅ Anzahlungsrechnung verschickt\nAuftrag: ${a.titel} (${a.dealId}), Vertrieb: ${a.verkaeufer}\nAuftragswert netto: ${eur(r.auftragNetto)}\nAnzahlung: ${eur(r.anzahlungBrutto)} brutto, fällig am ${datum(r.faelligAm)}\nRechnung: ${r.nummer} an ${a.kunde.email} (erstellt in: ${r.quelle})\nKI-Prüfung: ${d.ki.quelle}, ohne Auffälligkeiten\n`;\nreturn [{\n  json: { ...d, gfInfo: text },\n  binary: { data: { data: Buffer.from(text).toString('base64'), mimeType: 'text/plain', fileName: `${r.nummer}-info-gf.txt` } },\n}];\n"
       },
-      "id": "ff765c14-cdf8-4a4e-8e09-2dcdda7155b9",
+      "id": "d120f589-f326-4be9-86ef-3c77108d379d",
       "name": "Info an Geschäftsführung",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -847,7 +841,7 @@
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "deb68fa4-b10b-47ff-8b6f-330b077a2b75",
+      "id": "e7b9504a-8cf9-40ff-9bb8-6349bb1f9945",
       "name": "Info speichern",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -867,7 +861,7 @@
           },
           "conditions": [
             {
-              "id": "c076db69-6f55-4e27-ba28-078bc4395ac9",
+              "id": "bb22679c-9230-4ca5-8533-9dff083bf150",
               "leftValue": "={{ $('Einstellungen').first().json.einstellungen.pipedriveVerbunden }}",
               "operator": {
                 "type": "boolean",
@@ -882,7 +876,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "0308c054-60da-4e3a-b70a-5504547f8b4b",
+      "id": "3fafb7cb-ef24-4d4b-8d86-ca70fca9bf1b",
       "name": "Pipedrive verbunden? (Rückmeldung)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -902,7 +896,7 @@
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "pipedriveApi"
       },
-      "id": "edfb10d5-febf-43a0-8f5c-7af3162b0d9d",
+      "id": "26dcb598-f8aa-4baf-8a55-8cd52befec68",
       "name": "Pipedrive: Rechnungsnummer am Auftrag speichern",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -915,7 +909,7 @@
       "parameters": {
         "jsCode": "// Kein automatischer Versand: Aufgabe fürs Backoffice mit allen Gründen\n// (im Betrieb: Aktivität in Pipedrive + Teams-Nachricht; im Demo-Modus: Datei).\nconst d = $input.first().json;\nconst { rechnung: r, auftrag: a } = d;\nconst eur = (x) => x.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });\n\nconst text = `⚠️ Anzahlungsrechnung bitte prüfen – nicht automatisch verschickt\nAuftrag: ${a.titel} (${a.dealId}), Vertrieb: ${a.verkaeufer}\nKunde: ${a.kunde.firma || a.kunde.name}\nGeplante Anzahlung: ${r.anzahlungProzent} % = ${eur(r.anzahlungBrutto)} brutto\n\nGründe:\n${d.gruende.map(g => `• ${g}`).join('\\n')}\n\nGeprüft von: ${d.ki.quelle}\n`;\nreturn [{\n  json: { ...d, backofficeInfo: text },\n  binary: { data: { data: Buffer.from(text).toString('base64'), mimeType: 'text/plain', fileName: `${r.nummer}-pruefen.txt` } },\n}];\n"
       },
-      "id": "6fc0765d-0b92-4cbb-a297-c0b93d4b6cee",
+      "id": "d95af66c-b0a1-4958-88ab-a826199a325f",
       "name": "Aufgabe fürs Backoffice",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -931,7 +925,7 @@
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "0b9beb54-35c4-4166-9d6c-387128c157d2",
+      "id": "0a984ec5-b3d4-4fef-9124-ab5f362fee6e",
       "name": "Aufgabe speichern",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
@@ -947,7 +941,7 @@
         "height": 600,
         "color": 7
       },
-      "id": "b15c0479-b6fe-4634-92da-53075c223694",
+      "id": "7a6a09dc-ae50-4563-a5d8-5ce1aa3e622a",
       "name": "Notiz 49",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -959,11 +953,11 @@
     {
       "parameters": {
         "content": "## 2 · Auftragsdaten holen\nLive: Auftrag, Kunde, Positionen und Notizen über die Pipedrive-API.\nDemo: drei Testaufträge.\n_Pipedrive-Zweig ohne echtes Konto nicht live getestet. Feld-IDs eintragen._",
-        "width": 1400,
+        "width": 1320,
         "height": 680,
         "color": 5
       },
-      "id": "8a28907c-56db-4bca-9159-e6ea1853a8ea",
+      "id": "3a4a60ed-b0f5-4a7c-9f2e-f1ba1f11b467",
       "name": "Notiz 50",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -979,7 +973,7 @@
         "height": 820,
         "color": 4
       },
-      "id": "062acfbf-8ad7-4a08-a57d-e2a5763fcc66",
+      "id": "098b80c2-6f91-41b8-8c0f-c1a5592ca7ea",
       "name": "Notiz 51",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -995,7 +989,7 @@
         "height": 1060,
         "color": 6
       },
-      "id": "07f0058c-0d0e-4813-ae93-684757f56410",
+      "id": "dc156590-8f07-4916-baec-23441435d486",
       "name": "Notiz 52",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -1011,7 +1005,7 @@
         "height": 560,
         "color": 6
       },
-      "id": "d7a73176-7fb7-476b-af05-c3eb3692c9bb",
+      "id": "9eb06fe4-b4f0-4cef-9313-a6b0c7713844",
       "name": "Notiz 53",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -1027,7 +1021,7 @@
         "height": 340,
         "color": 3
       },
-      "id": "62920853-54ec-4e34-9981-ad105efc916c",
+      "id": "4d3130f5-b80a-4d7f-a591-fb4d560aa8e3",
       "name": "Notiz 54",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
