@@ -951,7 +951,7 @@
     {
       "parameters": {
         "formTitle": "Angebot annehmen",
-        "formDescription": "Demo einer Arbeitsprobe aus einer Bewerbung. Sie sind in der Rolle des Kunden und nehmen ein Angebot für eine PV-Anlage an. n8n berechnet daraus die Anzahlung, Claude prüft die Absprache mit dem Vertrieb, und die Anzahlungsrechnung kommt als PDF per E-Mail.<br><br>Name und Adresse dürfen ausgedacht sein, nur die E-Mail-Adresse muss echt sein. Die Angaben werden nur für diese Demo verwendet.",
+        "formDescription": "Sie sind in der Rolle des Kunden und nehmen ein Angebot für eine PV-Anlage an. n8n berechnet daraus die Anzahlung, Claude prüft die Absprache mit dem Vertrieb, und die Anzahlungsrechnung kommt als PDF per E-Mail.<br><br>Name und Adresse dürfen ausgedacht sein, nur die E-Mail-Adresse muss echt sein. Die Angaben werden nur für diese Demo verwendet.",
         "formFields": {
           "values": [
             {
